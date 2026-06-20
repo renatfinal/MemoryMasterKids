@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Master Kids - Sons Divertidos</title>
+<style>
+* {
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Emoji', cursive, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #1e6b3b, #4caf50, #81c784);
+    color: #fff;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    padding: 15px 20px 5px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 0 0 30px 30px;
+    width: 100%;
+    max-width: 800px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 0 0 10px;
+    text-shadow: 3px 3px 0 #1b5e20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+select, button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.2s;
+    background: #fff9e0;
+    color: #2e7d32;
+    box-shadow: 0 3px 0 #bdb76b;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #bdb76b;
+}
+
+.btn-colaborador {
+    background: #ff6b35;
+    color: #fff;
+    box-shadow: 0 3px 0 #cc5500;
+    animation: pulse-btn 2s infinite;
+}
+
+.btn-colaborador:hover {
+    background: #ff7a4a;
+}
+
+@keyframes pulse-btn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-weight: bold;
+    background: rgba(0,0,0,0.3);
+    padding: 10px 25px;
+    border-radius: 60px;
+    width: fit-content;
+    margin: 10px auto;
+    backdrop-filter: blur(4px);
+    flex-wrap: wrap;
+    gap: 15px 30px;
+}
+
+#info div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+}
+
+#info .timer {
+    color: #ffeb3b;
+    font-size: 1.6rem;
+    font-weight: bold;
+    min-width: 60px;
+}
+
+.timer-warning {
+    color: #ff5722 !important;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+#game {
+    display: grid;
+    gap: 15px;
+    justify-content: center;
+    padding: 20px;
+    max-width: 95vw;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 700px;
+}
+
+.card {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(145deg, #fff7d0, #fff0b5);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #4e2e1e;
+    font-weight: bold;
+    box-shadow: 0 10px 0 #aa8e54;
+    transition: 0.05s linear;
+    font-size: 2.2rem;
+    text-align: center;
+    gap: 8px;
+    padding: 10px;
+    aspect-ratio: 1 / 1;
+}
+
+.card:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #aa8e54;
+}
+
+.card span.emoji-big {
+    font-size: 3rem;
+    line-height: 1.2;
+}
+
+.card span.word-text {
+    font-size: 0.9rem;
+    background: rgba(0,0,0,0.1);
+    padding: 5px 10px;
+    border-radius: 30px;
+    color: #2c1a0f;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    max-width: 100px;
+    word-break: break-word;
+}
+
+.flipped {
+    background: linear-gradient(145deg, #ffe6b3, #ffdd99);
+    box-shadow: 0 4px 0 #b8860b;
+    transform: translateY(4px);
+}
+
+.matched {
+    background: linear-gradient(145deg, #b8e6b8, #9ed99e);
+    box-shadow: 0 4px 0 #2e7d32;
+    cursor: default;
+    opacity: 0.85;
+    transform: translateY(2px);
+    animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Responsivo */
+@media (max-width: 650px) {
+    .card {
+        width: 100px;
+        height: 100px;
+        gap: 5px;
+    }
+    .card span.emoji-big {
+        font-size: 2.2rem;
+    }
+    .card span.word-text {
+        font-size: 0.8rem;
+        padding: 3px 8px;
+    }
+    #info div {
+        font-size: 1.1rem;
+        gap: 6px;
+    }
+    select, button {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 85px;
+        height: 85px;
+    }
+    .card span.emoji-big {
+        font-size: 1.8rem;
+    }
+    .card span.word-text {
+        font-size: 0.7rem;
+        padding: 2px 6px;
+    }
+    #info div {
+        font-size: 1rem;
+        gap: 5px;
+    }
+    #game {
+        gap: 10px;
+        padding: 10px;
+    }
+}
+
+footer {
+    font-size: 0.8rem;
+    margin: 15px;
+    opacity: 0.8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.sound-toggle {
+    background: rgba(0,0,0,0.4);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 1.5rem;
+    transition: 0.2s;
+    border: none;
+    color: #fff;
+}
+
+.sound-toggle:hover {
+    background: rgba(0,0,0,0.6);
+    transform: scale(1.05);
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.overlay-box {
+    background: linear-gradient(145deg, #fff9e6, #f5e6c8);
+    padding: 30px 40px;
+    border-radius: 40px;
+    max-width: 90%;
+    text-align: center;
+    color: #2e1a0a;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: bounceIn 0.4s ease;
+}
+
+.overlay-box h2 {
+    font-size: 2.5rem;
+    margin: 0 0 10px;
+}
+
+.overlay-box p {
+    font-size: 1.3rem;
+    margin: 10px 0 20px;
+}
+
+.overlay-box button {
+    background: #4caf50;
+    color: #fff;
+    box-shadow: 0 3px 0 #2e7d32;
+    font-size: 1.2rem;
+    padding: 14px 35px;
+}
+
+.overlay-box button:hover {
+    background: #66bb6a;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Estrelas */
+.stars {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 5px 0;
+}
+
+.star-filled {
+    color: #ffd700;
+    filter: drop-shadow(0 0 5px #ffd700);
+}
+
+.star-empty {
+    color: #aaa;
+}
+
+/* Gatinho dançante */
+.cat-dance {
+    display: inline-block;
+    font-size: 4rem;
+    animation: dance 0.4s infinite alternate ease-in-out;
+}
+
+@keyframes dance {
+    0% { transform: rotate(-15deg) scale(1); }
+    50% { transform: rotate(15deg) scale(1.1); }
+    100% { transform: rotate(-15deg) scale(1); }
+}
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Botão de doação no footer */
+.donate-btn {
+    background: #ff6b35;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #cc5500;
+    transition: 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    animation: pulse-btn 2s infinite;
+}
+
+.donate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #cc5500;
+}
+
+.donate-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #cc5500;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🧠 Memory Master Kids <span>🔊 Com Sons!</span>
+    <button class="sound-toggle" onclick="toggleSound()" id="soundToggle" aria-label="Alternar som">🔊</button>
+</h1>
+<div class="controls">
+<select id="theme">
+<option value="fruits">🍎 Frutas</option>
+<option value="animals">🐘 Animais</option>
+<option value="colors">🎨 Cores</option>
+<option value="food">🍕 Comida</option>
+<option value="vehicles">🚗 Veículos</option>
+</select>
+<select id="lang">
+<option value="pt">🇧🇷 Português</option>
+<option value="en">🇺🇸 English</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+<button onclick="resetAndStart()">🔄 Novo Jogo</button>
+</div>
+<div id="info">
+<div>⭐ <span id="score">0</span></div>
+<div>🏆 <span id="level">1</span></div>
+<div>❤️ <span id="lives">5</span></div>
+<div>🎯 <span id="pairsFound">0</span>/<span id="totalPairs">0</span></div>
+<div>⏱️ <span class="timer" id="timerDisplay">60</span>s</div>
+</div>
+<div class="stars" id="starsContainer"></div>
+</header>
+<div id="game"></div>
+<footer>
+    <button class="donate-btn" onclick="window.open('https://mpago.li/1DNaUgc', '_blank')">
+        🤝 Seja um Colaborador
+    </button>
+    <span>✨ Clique nas cartas, ouça os sons e aprenda palavras! ✨</span>
+</footer>
+
+<script>
+// --------------------------------------------------------------
+// SISTEMA DE SONS (Web Audio API)
+// --------------------------------------------------------------
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioContext() {
+    if (!audioCtx) {
+        try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        } catch(e) {
+            return null;
+        }
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
+function playTone(frequency, duration, volume = 0.2, type = 'sine') {
+    if (!soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    
+    try {
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        gainNode.gain.setValueAtTime(volume, ctx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + duration);
+        oscillator.start(ctx.currentTime);
+        oscillator.stop(ctx.currentTime + duration);
+    } catch(e) {
+        // Silencia erros de áudio
+    }
+}
+
+function playBeep(type) {
+    if (!soundEnabled) return;
+    
+    try {
+        switch(type) {
+            case 'click':
+                playTone(880, 0.1, 0.12);
+                break;
+                
+            case 'match':
+                playTone(523.25, 0.15, 0.18);
+                setTimeout(() => playTone(659.25, 0.15, 0.18), 120);
+                break;
+                
+            case 'wrong':
+                playTone(220, 0.25, 0.18);
+                setTimeout(() => playTone(174.61, 0.2, 0.15), 200);
+                break;
+                
+            case 'levelup':
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    setTimeout(() => playTone(freq, 0.25, 0.2), i * 130);
+                });
+                break;
+                
+            case 'gameover':
+                playTone(130.81, 0.8, 0.2, 'sawtooth');
+                break;
+                
+            case 'win':
+                const winNotes = [523.25, 587.33, 659.25, 783.99, 1046.50];
+                winNotes.forEach((freq, i) => {
+                    setTimeout(() => playTone(freq, 0.2, 0.15), i * 100);
+                });
+                break;
+                
+            case 'timeout':
+                playTone(440, 0.3, 0.2, 'square');
+                setTimeout(() => playTone(330, 0.4, 0.2, 'square'), 300);
+                break;
+        }
+    } catch(e) {
+        console.log("Erro ao reproduzir som:", e);
+    }
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const toggleBtn = document.getElementById("soundToggle");
+    if (soundEnabled) {
+        toggleBtn.textContent = "🔊";
+        toggleBtn.style.opacity = "1";
+        playBeep('click');
+    } else {
+        toggleBtn.textContent = "🔇";
+        toggleBtn.style.opacity = "0.6";
+    }
+}
+
+// --------------------------------------------------------------
+// CONFETTI
+// --------------------------------------------------------------
+function createConfetti() {
+    const container = document.createElement('div');
+    container.className = 'confetti-container';
+    document.body.appendChild(container);
+    
+    const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6bff', '#ff9f43'];
+    
+    for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.width = (Math.random() * 8 + 4) + 'px';
+        confetti.style.height = (Math.random() * 8 + 4) + 'px';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        confetti.style.animationDelay = (Math.random() * 0.8) + 's';
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        container.appendChild(confetti);
+    }
+    
+    setTimeout(() => container.remove(), 3500);
+}
+
+// --------------------------------------------------------------
+// DADOS DO JOGO
+// --------------------------------------------------------------
+const database = {
+    fruits: {
+        name: "Frutas",
+        items: [
+            { emoji: "🍎", pt: "Maçã", en: "Apple", es: "Manzana" },
+            { emoji: "🍌", pt: "Banana", en: "Banana", es: "Plátano" },
+            { emoji: "🍓", pt: "Morango", en: "Strawberry", es: "Fresa" },
+            { emoji: "🍉", pt: "Melancia", en: "Watermelon", es: "Sandía" },
+            { emoji: "🍍", pt: "Abacaxi", en: "Pineapple", es: "Piña" },
+            { emoji: "🍇", pt: "Uva", en: "Grape", es: "Uva" },
+            { emoji: "🥝", pt: "Kiwi", en: "Kiwi", es: "Kiwi" },
+            { emoji: "🍒", pt: "Cereja", en: "Cherry", es: "Cereza" },
+            { emoji: "🥭", pt: "Manga", en: "Mango", es: "Mango" },
+            { emoji: "🍑", pt: "Pêssego", en: "Peach", es: "Durazno" },
+            { emoji: "🍊", pt: "Laranja", en: "Orange", es: "Naranja" },
+            { emoji: "🍋", pt: "Limão", en: "Lemon", es: "Limón" }
+        ]
+    },
+    animals: {
+        name: "Animais",
+        items: [
+            { emoji: "🐶", pt: "Cachorro", en: "Dog", es: "Perro" },
+            { emoji: "🐱", pt: "Gato", en: "Cat", es: "Gato" },
+            { emoji: "🐭", pt: "Rato", en: "Mouse", es: "Ratón" },
+            { emoji: "🐹", pt: "Hamster", en: "Hamster", es: "Hámster" },
+            { emoji: "🐰", pt: "Coelho", en: "Rabbit", es: "Conejo" },
+            { emoji: "🦊", pt: "Raposa", en: "Fox", es: "Zorro" },
+            { emoji: "🐻", pt: "Urso", en: "Bear", es: "Oso" },
+            { emoji: "🐼", pt: "Panda", en: "Panda", es: "Panda" },
+            { emoji: "🐨", pt: "Coala", en: "Koala", es: "Koala" },
+            { emoji: "🦁", pt: "Leão", en: "Lion", es: "León" },
+            { emoji: "🐸", pt: "Sapo", en: "Frog", es: "Rana" },
+            { emoji: "🐒", pt: "Macaco", en: "Monkey", es: "Mono" }
+        ]
+    },
+    colors: {
+        name: "Cores",
+        items: [
+            { emoji: "🔴", pt: "Vermelho", en: "Red", es: "Rojo" },
+            { emoji: "🔵", pt: "Azul", en: "Blue", es: "Azul" },
+            { emoji: "🟢", pt: "Verde", en: "Green", es: "Verde" },
+            { emoji: "🟡", pt: "Amarelo", en: "Yellow", es: "Amarillo" },
+            { emoji: "🟣", pt: "Roxo", en: "Purple", es: "Morado" },
+            { emoji: "🟠", pt: "Laranja", en: "Orange", es: "Naranja" },
+            { emoji: "⚫", pt: "Preto", en: "Black", es: "Negro" },
+            { emoji: "⚪", pt: "Branco", en: "White", es: "Blanco" },
+            { emoji: "🟤", pt: "Marrom", en: "Brown", es: "Marrón" },
+            { emoji: "💗", pt: "Rosa", en: "Pink", es: "Rosa" },
+            { emoji: "🩶", pt: "Cinza", en: "Gray", es: "Gris" },
+            { emoji: "💙", pt: "Azul Claro", en: "Light Blue", es: "Celeste" }
+        ]
+    },
+    food: {
+        name: "Comida",
+        items: [
+            { emoji: "🍕", pt: "Pizza", en: "Pizza", es: "Pizza" },
+            { emoji: "🍔", pt: "Hambúrguer", en: "Burger", es: "Hamburguesa" },
+            { emoji: "🍟", pt: "Batata Frita", en: "Fries", es: "Papas Fritas" },
+            { emoji: "🌭", pt: "Cachorro Quente", en: "Hot Dog", es: "Perro Caliente" },
+            { emoji: "🥗", pt: "Salada", en: "Salad", es: "Ensalada" },
+            { emoji: "🥪", pt: "Sanduíche", en: "Sandwich", es: "Sándwich" },
+            { emoji: "🍦", pt: "Sorvete", en: "Ice Cream", es: "Helado" },
+            { emoji: "🍩", pt: "Rosquinha", en: "Donut", es: "Dona" },
+            { emoji: "🍪", pt: "Biscoito", en: "Cookie", es: "Galleta" },
+            { emoji: "🎂", pt: "Bolo", en: "Cake", es: "Pastel" }
+        ]
+    },
+    vehicles: {
+        name: "Veículos",
+        items: [
+            { emoji: "🚗", pt: "Carro", en: "Car", es: "Coche" },
+            { emoji: "🚕", pt: "Táxi", en: "Taxi", es: "Taxi" },
+            { emoji: "🚌", pt: "Ônibus", en: "Bus", es: "Autobús" },
+            { emoji: "🚲", pt: "Bicicleta", en: "Bicycle", es: "Bicicleta" },
+            { emoji: "✈️", pt: "Avião", en: "Airplane", es: "Avión" },
+            { emoji: "🚀", pt: "Foguete", en: "Rocket", es: "Cohete" },
+            { emoji: "⛵", pt: "Barco", en: "Sailboat", es: "Velero" },
+            { emoji: "🚂", pt: "Trem", en: "Train", es: "Tren" },
+            { emoji: "🚁", pt: "Helicóptero", en: "Helicopter", es: "Helicóptero" },
+            { emoji: "🛴", pt: "Patinete", en: "Scooter", es: "Patinete" }
+        ]
+    }
+};
+
+let currentTheme = "fruits";
+let currentLang = "pt";
+let gameCards = [];
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+
+let level = 1;
+let score = 0;
+let lives = 5;
+let pairsFound = 0;
+let totalPairs = 0;
+
+// Timer
+let timerSeconds = 60;
+let timerInterval = null;
+let timerRunning = false;
+let gameCompleted = false;
+
+const gameContainer = document.getElementById("game");
+const scoreSpan = document.getElementById("score");
+const levelSpan = document.getElementById("level");
+const livesSpan = document.getElementById("lives");
+const pairsFoundSpan = document.getElementById("pairsFound");
+const totalPairsSpan = document.getElementById("totalPairs");
+const timerDisplay = document.getElementById("timerDisplay");
+const themeSelect = document.getElementById("theme");
+const langSelect = document.getElementById("lang");
+const starsContainer = document.getElementById("starsContainer");
+
+function updateUI() {
+    scoreSpan.textContent = score;
+    levelSpan.textContent = level;
+    livesSpan.textContent = lives;
+    pairsFoundSpan.textContent = pairsFound;
+    totalPairsSpan.textContent = totalPairs;
+    updateStars();
+    localStorage.setItem("memoryGameKids", JSON.stringify({ 
+        level, score, lives, currentTheme, currentLang, pairsFound 
+    }));
+}
+
+function updateStars() {
+    const maxStars = 5;
+    const starsEarned = Math.min(Math.floor(score / 200) + 1, maxStars);
+    starsContainer.innerHTML = '';
+    for (let i = 0; i < maxStars; i++) {
+        const star = document.createElement('span');
+        star.className = i < starsEarned ? 'star-filled' : 'star-empty';
+        star.textContent = '★';
+        starsContainer.appendChild(star);
+    }
+}
+
+function loadSavedData() {
+    const saved = localStorage.getItem("memoryGameKids");
+    if (saved) {
+        try {
+            const data = JSON.parse(saved);
+            level = data.level ?? 1;
+            score = data.score ?? 0;
+            lives = data.lives ?? 5;
+            currentTheme = data.currentTheme ?? "fruits";
+            currentLang = data.currentLang ?? "pt";
+            pairsFound = data.pairsFound ?? 0;
+            themeSelect.value = currentTheme;
+            langSelect.value = currentLang;
+        } catch(e) { }
+    } else {
+        level = 1; score = 0; lives = 5; pairsFound = 0;
+        currentTheme = "fruits"; currentLang = "pt";
+        themeSelect.value = "fruits"; langSelect.value = "pt";
+    }
+    updateUI();
+}
+
+function getItemWord(item) {
+    return item[currentLang] || item.pt;
+}
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildDeck() {
+    const themeData = database[currentTheme];
+    if (!themeData) return [];
+    let pairsCount = Math.min(level + 1, themeData.items.length);
+    pairsCount = Math.max(2, pairsCount);
+    const selectedItems = themeData.items.slice(0, pairsCount);
+    let deck = [];
+    for (let i = 0; i < selectedItems.length; i++) {
+        const item = selectedItems[i];
+        deck.push({ item: item, uniqueId: `${item.emoji}_${i}_a`, matched: false });
+        deck.push({ item: item, uniqueId: `${item.emoji}_${i}_b`, matched: false });
+    }
+    totalPairs = selectedItems.length;
+    pairsFound = 0;
+    return shuffleArray(deck);
+}
+
+function renderGame() {
+    gameContainer.innerHTML = "";
+    if (!gameCards.length) return;
+    const totalCards = gameCards.length;
+    const columns = Math.min(4, Math.ceil(Math.sqrt(totalCards)));
+    gameContainer.style.gridTemplateColumns = `repeat(${columns}, minmax(85px, 130px))`;
+    
+    gameCards.forEach((card, idx) => {
+        const cardDiv = document.createElement("div");
+        cardDiv.className = "card";
+        if (card.matched) cardDiv.classList.add("matched");
+        cardDiv.dataset.index = idx;
+        cardDiv.dataset.uniqueId = card.uniqueId;
+        updateCardDisplay(cardDiv, card);
+        cardDiv.onclick = () => onCardClick(idx);
+        gameContainer.appendChild(cardDiv);
+        card.domElement = cardDiv;
+    });
+}
+
+function updateCardDisplay(element, card) {
+    element.innerHTML = "";
+    if (card.matched || card.isFlipped) {
+        const word = getItemWord(card.item);
+        const emojiSpan = document.createElement("span");
+        emojiSpan.className = "emoji-big";
+        emojiSpan.textContent = card.item.emoji;
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "word-text";
+        wordSpan.textContent = word;
+        element.appendChild(emojiSpan);
+        element.appendChild(wordSpan);
+        if (card.matched) {
+            element.classList.add("matched");
+            element.classList.remove("flipped");
+        } else {
+            element.classList.add("flipped");
+            element.classList.remove("matched");
+        }
+    } else {
+        element.textContent = "❓";
+        element.classList.remove("flipped", "matched");
+        element.style.fontSize = "3.5rem";
+        element.style.fontWeight = "bold";
+        element.style.color = "#6b4c2c";
+        element.style.display = "flex";
+        element.style.alignItems = "center";
+        element.style.justifyContent = "center";
+    }
+}
+
+function showOverlay(title, message, buttonText, onConfirm) {
+    const existing = document.querySelector('.overlay');
+    if (existing) existing.remove();
+    
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay';
+    overlay.innerHTML = `
+        <div class="overlay-box">
+            <h2>${title}</h2>
+            <p>${message}</p>
+            <button onclick="this.closest('.overlay').remove(); (${onConfirm.toString()})()">${buttonText}</button>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+}
+
+function showCatCelebration() {
+    createConfetti();
+    playBeep('win');
+    
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay';
+    overlay.innerHTML = `
+        <div class="overlay-box">
+            <h2>🎉 Você é incrível! 🎉</h2>
+            <div class="cat-dance">🐱💃</div>
+            <p style="font-size:1.8rem;">Gatinho dançando pra você!</p>
+            <p>⭐ Pontuação: ${score}</p>
+            <button onclick="this.closest('.overlay').remove(); startNewRound()">🐱 Continuar Jogando</button>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+    
+    // Remove overlay após 4 segundos automaticamente
+    setTimeout(() => {
+        if (document.querySelector('.overlay')) {
+            document.querySelector('.overlay').remove();
+            startNewRound();
+        }
+    }, 4000);
+}
+
+// --------------------------------------------------------------
+// TIMER
+// --------------------------------------------------------------
+function startTimer() {
+    timerSeconds = 60;
+    timerRunning = true;
+    gameCompleted = false;
+    updateTimerDisplay();
+    timerDisplay.classList.remove('timer-warning');
+    
+    if (timerInterval) clearInterval(timerInterval);
+    
+    timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerDisplay();
+        
+        if (timerSeconds <= 10) {
+            timerDisplay.classList.add('timer-warning');
+            if (timerSeconds === 5) playBeep('timeout');
+        }
+        
+        if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerDisplay.classList.remove('timer-warning');
+            handleTimeout();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    timerDisplay.textContent = Math.max(0, timerSeconds);
+}
+
+function stopTimer() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+    timerRunning = false;
+    timerDisplay.classList.remove('timer-warning');
+}
+
+function handleTimeout() {
+    if (gameCompleted) return;
+    
+    playBeep('gameover');
+    lockBoard = true;
+    
+    // Mostra todas as cartas
+    gameCards.forEach(card => {
+        if (!card.matched) {
+            card.isFlipped = true;
+            updateCardDisplay(card.domElement, card);
+        }
+    });
+    
+    setTimeout(() => {
+        showOverlay(
+            '⏰ Tempo Esgotado!',
+            `Você encontrou ${pairsFound} de ${totalPairs} pares.<br>⭐ Pontuação: ${score}`,
+            '🔄 Tentar Novamente',
+            () => { resetFullGame(); }
+        );
+        lockBoard = false;
+    }, 800);
+}
+
+function checkWinCondition() {
+    const allMatched = gameCards.every(c => c.matched === true);
+    if (allMatched && !gameCompleted) {
+        gameCompleted = true;
+        stopTimer();
+        playBeep('levelup');
+        level++;
+        score += 500;
+        updateUI();
+        
+        // Verifica se completou dentro do tempo (tempo > 0)
+        if (timerSeconds > 0) {
+            // Bonus por completar com tempo sobrando
+            const bonus = timerSeconds * 2;
+            score += bonus;
+            updateUI();
+            setTimeout(() => showCatCelebration(), 500);
+        } else {
+            setTimeout(() => {
+                showOverlay(
+                    '🎉 Parabéns!',
+                    `Você completou a Fase ${level-1}!<br>⭐ Pontuação: ${score}`,
+                    '🚀 Próxima Fase',
+                    () => startNewRound()
+                );
+            }, 600);
+        }
+        return true;
+    }
+    return false;
+}
+
+// --------------------------------------------------------------
+// LÓGICA DO JOGO
+// --------------------------------------------------------------
+function onCardClick(clickedIdx) {
+    if (lockBoard || !timerRunning || gameCompleted) return;
+    const card = gameCards[clickedIdx];
+    if (card.matched) return;
+    if (firstCard && secondCard) return;
+    if (firstCard && firstCard.uniqueId === card.uniqueId) return;
+    
+    playBeep('click');
+    
+    if (!card.isFlipped) {
+        card.isFlipped = true;
+        updateCardDisplay(card.domElement, card);
+        
+        if (!firstCard) {
+            firstCard = card;
+        } else if (!secondCard && firstCard !== card) {
+            secondCard = card;
+            checkMatch();
+        }
+    }
+}
+
+function checkMatch() {
+    const isMatch = (firstCard.item === secondCard.item);
+    
+    if (isMatch) {
+        playBeep('match');
+        firstCard.matched = true;
+        secondCard.matched = true;
+        firstCard.isFlipped = true;
+        secondCard.isFlipped = true;
+        updateCardDisplay(firstCard.domElement, firstCard);
+        updateCardDisplay(secondCard.domElement, secondCard);
+        
+        pairsFound++;
+        score += 100;
+        updateUI();
+        
+        clearSelected();
+        
+        // Verifica se ganhou
+        if (checkWinCondition()) return;
+        
+    } else {
+        playBeep('wrong');
+        lives--;
+        updateUI();
+        
+        if (lives <= 0) {
+            playBeep('gameover');
+            lockBoard = true;
+            stopTimer();
+            
+            setTimeout(() => {
+                showOverlay(
+                    '💔 Game Over!',
+                    `Você chegou até a Fase ${level} com ${score} pontos.<br>Que tal tentar novamente?`,
+                    '🔄 Recomeçar',
+                    () => { resetFullGame(); }
+                );
+                if (firstCard && secondCard && !firstCard.matched && !secondCard.matched) {
+                    firstCard.isFlipped = false;
+                    secondCard.isFlipped = false;
+                    updateCardDisplay(firstCard.domElement, firstCard);
+                    updateCardDisplay(secondCard.domElement, secondCard);
+                }
+                clearSelected();
+                lockBoard = false;
+            }, 600);
+            return;
+        }
+        
+        lockBoard = true;
+        setTimeout(() => {
+            if (firstCard && !firstCard.matched) {
+                firstCard.isFlipped = false;
+                updateCardDisplay(firstCard.domElement, firstCard);
+            }
+            if (secondCard && !secondCard.matched) {
+                secondCard.isFlipped = false;
+                updateCardDisplay(secondCard.domElement, secondCard);
+            }
+            clearSelected();
+            lockBoard = false;
+        }, 800);
+    }
+}
+
+function clearSelected() {
+    firstCard = null;
+    secondCard = null;
+}
+
+function startNewRound() {
+    stopTimer();
+    const newDeck = buildDeck();
+    gameCards = newDeck.map(cardData => ({
+        item: cardData.item,
+        uniqueId: cardData.uniqueId,
+        matched: false,
+        isFlipped: false,
+        domElement: null
+    }));
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+    gameCompleted = false;
+    pairsFound = 0;
+    renderGame();
+    updateUI();
+    startTimer();
+}
+
+function resetFullGame() {
+    stopTimer();
+    level = 1;
+    score = 0;
+    lives = 5;
+    pairsFound = 0;
+    gameCompleted = false;
+    updateUI();
+    startNewRound();
+}
+
+function resetAndStart() {
+    currentTheme = themeSelect.value;
+    currentLang = langSelect.value;
+    resetFullGame();
+    localStorage.setItem("memoryGameKids", JSON.stringify({ 
+        level, score, lives, currentTheme, currentLang, pairsFound 
+    }));
+}
+
+function onSettingsChange() {
+    currentTheme = themeSelect.value;
+    currentLang = langSelect.value;
+    resetFullGame();
+    localStorage.setItem("memoryGameKids", JSON.stringify({ 
+        level, score, lives, currentTheme, currentLang, pairsFound 
+    }));
+}
+
+function init() {
+    loadSavedData();
+    currentTheme = themeSelect.value;
+    currentLang = langSelect.value;
+    startNewRound();
+    themeSelect.addEventListener("change", onSettingsChange);
+    langSelect.addEventListener("change", onSettingsChange);
+}
+
+window.resetAndStart = resetAndStart;
+window.toggleSound = toggleSound;
+window.startNewRound = startNewRound;
+window.resetFullGame = resetFullGame;
+window.showCatCelebration = showCatCelebration;
+
+init();
+</script>
+</body>
+</html>
